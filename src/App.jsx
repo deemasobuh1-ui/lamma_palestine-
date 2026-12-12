@@ -1,12 +1,8 @@
-import WorkshopCard from "./components/WorkshopCard.jsx";
-import workshops from "./data/workshops.js";
+import WorkshopsContainer from "./containers/WorkshopsContainer.jsx";
 
 function App() {
   return (
-    <div>
-      <h1>حرف فلسطين</h1>
-      <WorkshopCard workshop={workshops[0]} />
-    </div>
+    <WorkshopsContainer />
   );
 }
 
