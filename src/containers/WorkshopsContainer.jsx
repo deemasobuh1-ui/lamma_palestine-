@@ -2,7 +2,7 @@ import { useState } from "react";
 import workshops from "../data/workshops.js";
 import FilterBar from "../components/FilterBar.jsx";
 import WorkshopGrid from "../components/WorkshopGrid.jsx";
-
+import EmptyResults from "../components/EmptyResults.jsx";
 function WorkshopsContainer() {
 
   const [selectedCity, setSelectedCity] = useState("all");
@@ -45,14 +45,11 @@ function WorkshopsContainer() {
         عدد الورشات: {filteredWorkshops.length}
       </p>
 
-      {filteredWorkshops.length === 0 ? (
-        <p className="text-center p-5 text-[#702D3D]">
-          لا توجد ورشات مطابقة لاختياراتك
-        </p>
-      ) : (
-        <WorkshopGrid workshops={filteredWorkshops} />
-      )}
-
+     {filteredWorkshops.length === 0 ? (
+       <EmptyResults />
+     ) : (
+       <WorkshopGrid workshops={filteredWorkshops} />
+     )}
     </div>
   );
 }
