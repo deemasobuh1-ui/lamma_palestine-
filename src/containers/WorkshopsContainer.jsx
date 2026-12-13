@@ -30,7 +30,7 @@ function WorkshopsContainer() {
     <div dir="rtl">
 
       <h1 className="text-center text-3xl font-bold text-[#702D3D] p-5">
-        جميع الورشات
+        اكتشف الورشات
       </h1>
 
       <FilterBar

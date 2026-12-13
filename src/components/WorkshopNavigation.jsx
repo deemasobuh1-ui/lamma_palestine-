@@ -1,13 +1,13 @@
 function WorkshopNavigation({ selectedPage, onPageChange }) {
   return (
-    <div className="flex flex-wrap justify-center gap-5 p-5" dir="rtl">
+    <div className="flex flex-wrap justify-center gap-8 p-5 border-b border-[#D9C6AA]" dir="rtl">
 
       <button
         onClick={() => onPageChange("all")}
-        className={`rounded-lg p-3 ${
+        className={`p-2 text-[#702D3D] ${
           selectedPage === "all"
-            ? "bg-[#702D3D] text-white"
-            : "bg-white text-[#702D3D]"
+            ? "font-bold border-b-2 border-[#702D3D]"
+            : ""
         }`}
       >
         جميع الورشات
@@ -15,10 +15,10 @@ function WorkshopNavigation({ selectedPage, onPageChange }) {
 
       <button
         onClick={() => onPageChange("city")}
-        className={`rounded-lg p-3 ${
+        className={`p-2 text-[#702D3D] ${
           selectedPage === "city"
-            ? "bg-[#702D3D] text-white"
-            : "bg-white text-[#702D3D]"
+            ? "font-bold border-b-2 border-[#702D3D]"
+            : ""
         }`}
       >
         حسب المدينة
@@ -26,10 +26,10 @@ function WorkshopNavigation({ selectedPage, onPageChange }) {
 
       <button
         onClick={() => onPageChange("type")}
-        className={`rounded-lg p-3 ${
+        className={`p-2 text-[#702D3D] ${
           selectedPage === "type"
-            ? "bg-[#702D3D] text-white"
-            : "bg-white text-[#702D3D]"
+            ? "font-bold border-b-2 border-[#702D3D]"
+            : ""
         }`}
       >
         حسب النوع
