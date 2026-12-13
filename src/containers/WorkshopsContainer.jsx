@@ -1,30 +1,17 @@
-import { useState } from "react";
-import workshops from "../data/workshops.js";
+import useWorkshopFilter from "../hooks/useWorkshopFilter.js";
 import FilterBar from "../components/FilterBar.jsx";
 import WorkshopGrid from "../components/WorkshopGrid.jsx";
 import EmptyResults from "../components/EmptyResults.jsx";
 function WorkshopsContainer() {
 
-  const [selectedCity, setSelectedCity] = useState("all");
-  const [selectedType, setSelectedType] = useState("all");
-
-  function handleCityChange(city) {
-    setSelectedCity(city);
-  }
-
-  function handleTypeChange(type) {
-    setSelectedType(type);
-  }
-
-  function handleReset() {
-    setSelectedCity("all");
-    setSelectedType("all");
-  }
-
-  const filteredWorkshops = workshops.filter((workshop) =>
-    (selectedCity === "all" || workshop.city === selectedCity) &&
-    (selectedType === "all" || workshop.type === selectedType)
-  );
+ const {
+  selectedCity,
+  setSelectedCity,
+  selectedType,
+  setSelectedType,
+  filteredWorkshops,
+  handleReset
+} = useWorkshopFilter("all", "all");
 
   return (
     <div dir="rtl">
@@ -32,24 +19,22 @@ function WorkshopsContainer() {
       <h1 className="text-center text-3xl font-bold text-[#702D3D] p-5">
         اكتشف الورشات
       </h1>
-
       <FilterBar
-        selectedCity={selectedCity}
-        selectedType={selectedType}
-        onCityChange={handleCityChange}
-        onTypeChange={handleTypeChange}
-        onReset={handleReset}
-      />
+  selectedCity={selectedCity}
+  selectedType={selectedType}
+  onCityChange={setSelectedCity}
+  onTypeChange={setSelectedType}
+  onReset={handleReset}
+/>
+
 
       <p className="text-center p-2">
         عدد الورشات: {filteredWorkshops.length}
       </p>
 
      {filteredWorkshops.length === 0 ? (
-       <EmptyResults />
-     ) : (
-       <WorkshopGrid workshops={filteredWorkshops} />
-     )}
+       <EmptyResults />) : (<WorkshopGrid workshops={filteredWorkshops} />)
+       }
     </div>
   );
 }
