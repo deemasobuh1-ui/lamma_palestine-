@@ -1,30 +1,27 @@
-import { useState } from "react";
+
 import cities from "../data/cities.js";
 import categories from "../data/categories.js";
-import workshops from "../data/workshops.js";
+import useWorkshopFilter from "../hooks/useWorkshopFilter.js";
 
 import CityCard from "../components/CityCard.jsx";
 import WorkshopGrid from "../components/WorkshopGrid.jsx";
 import EmptyResults from "../components/EmptyResults.jsx";
-
 function WorkshopsByCity() {
+ const {
+  selectedCity,
+  setSelectedCity,
+  selectedType,
+  setSelectedType,
+  filteredWorkshops
+} = useWorkshopFilter(cities[0].name, "all");
+function handleCitySelect(city) {
+  setSelectedCity(city.name);
+  setSelectedType("all");
+}
 
-  const [selectedCity, setSelectedCity] = useState(cities[0]);
-  const [selectedType, setSelectedType] = useState("all");
-
-  function handleCitySelect(city) {
-    setSelectedCity(city);
-    setSelectedType("all");
-  }
-
-  function handleTypeChange(event) {
-    setSelectedType(event.target.value);
-  }
-
-  const filteredWorkshops = workshops.filter((workshop) =>
-    workshop.city === selectedCity.name &&
-    (selectedType === "all" || workshop.type === selectedType)
-  );
+function handleTypeChange(event) {
+  setSelectedType(event.target.value);
+}
 
   return (
     <div dir="rtl">
@@ -43,7 +40,7 @@ function WorkshopsByCity() {
           <CityCard
             key={city.id}
             city={city}
-            isSelected={selectedCity.id === city.id}
+            isSelected={selectedCity.id === city.name}
             onSelect={handleCitySelect}
           />
         ))}
@@ -79,7 +76,7 @@ function WorkshopsByCity() {
       </div>
 
       <h2 className="text-center text-2xl font-bold text-[#702D3D]">
-        ورشات {selectedCity.name}
+        ورشات {selectedCity}
       </h2>
 
       <p className="text-center p-2">

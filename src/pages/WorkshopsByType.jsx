@@ -1,30 +1,27 @@
-import { useState } from "react";
+import useWorkshopFilter from "../hooks/useWorkshopFilter.js";
 import cities from "../data/cities.js";
 import categories from "../data/categories.js";
-import workshops from "../data/workshops.js";
-
 import CategoryCard from "../components/CategoryCard.jsx";
 import WorkshopGrid from "../components/WorkshopGrid.jsx";
 import EmptyResults from "../components/EmptyResults.jsx";
 
 function WorkshopsByType() {
 
-  const [selectedCategory, setSelectedCategory] = useState(categories[0]);
-  const [selectedCity, setSelectedCity] = useState("all");
+ const {
+  selectedCity,
+  setSelectedCity,
+  selectedType,
+  setSelectedType,
+  filteredWorkshops
+} = useWorkshopFilter("all", categories[0].name);
+function handleCategorySelect(category) {
+  setSelectedType(category.name);
+  setSelectedCity("all");
+}
 
-  function handleCategorySelect(category) {
-    setSelectedCategory(category);
-    setSelectedCity("all");
-  }
-
-  function handleCityChange(event) {
-    setSelectedCity(event.target.value);
-  }
-
-  const filteredWorkshops = workshops.filter((workshop) =>
-    workshop.type === selectedCategory.name &&
-    (selectedCity === "all" || workshop.city === selectedCity)
-  );
+function handleCityChange(event) {
+  setSelectedCity(event.target.value);
+}
 
   return (
     <div dir="rtl">
@@ -41,9 +38,9 @@ function WorkshopsByType() {
 
         {categories.map((category) => (
           <CategoryCard
-            key={category.id}
+         key={category.id}
             category={category}
-            isSelected={selectedCategory.id === category.id}
+           isSelected={selectedType === category.name}
             onSelect={handleCategorySelect}
           />
         ))}
@@ -80,18 +77,14 @@ function WorkshopsByType() {
       </div>
 
       <h2 className="text-center text-2xl font-bold text-[#702D3D]">
-        ورشات {selectedCategory.name}
+       ورشات {selectedType}
       </h2>
 
       <p className="text-center p-2">
         عدد الورشات: {filteredWorkshops.length}
       </p>
 
-      {filteredWorkshops.length === 0 ? (
-        <EmptyResults />
-      ) : (
-        <WorkshopGrid workshops={filteredWorkshops} />
-      )}
+      {filteredWorkshops.length === 0 ? ( <EmptyResults />) : ( <WorkshopGrid workshops={filteredWorkshops} />) }
 
     </div>
   );
