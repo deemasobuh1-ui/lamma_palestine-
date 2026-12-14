@@ -1,40 +1,42 @@
-function WorkshopNavigation({ selectedPage, onPageChange }) {
+import { NavLink } from "react-router-dom";
+function WorkshopNavigation() {
   return (
-    <div className="flex flex-wrap justify-center gap-8 p-5 border-b border-[#D9C6AA]" dir="rtl">
+    <div className="flex flex-wrap justify-center gap-6 p-5">
 
-      <button
-        onClick={() => onPageChange("all")}
-        className={`p-2 text-[#702D3D] ${
-          selectedPage === "all"
-            ? "font-bold border-b-2 border-[#702D3D]"
-            : ""
-        }`}
+
+
+      <NavLink
+        to="/workshops"
+        end
+        className={({ isActive }) =>
+          isActive
+            ? "text-[#702D3D] font-bold border-b-2 border-[#702D3D] pb-2"
+            : "text-[#49372F] pb-2"
+        }
       >
         جميع الورشات
-      </button>
-
-      <button
-        onClick={() => onPageChange("city")}
-        className={`p-2 text-[#702D3D] ${
-          selectedPage === "city"
-            ? "font-bold border-b-2 border-[#702D3D]"
-            : ""
-        }`}
+      </NavLink>
+      <NavLink
+        to="/workshops/city"
+        className={({ isActive }) =>
+          isActive
+            ? "text-[#702D3D] font-bold border-b-2 border-[#702D3D] pb-2"
+            : "text-[#49372F] pb-2"
+        }
       >
         حسب المدينة
-      </button>
+      </NavLink>
 
-      <button
-        onClick={() => onPageChange("type")}
-        className={`p-2 text-[#702D3D] ${
-          selectedPage === "type"
-            ? "font-bold border-b-2 border-[#702D3D]"
-            : ""
-        }`}
+      <NavLink
+        to="/workshops/type"
+        className={({ isActive }) =>
+          isActive
+            ? "text-[#702D3D] font-bold border-b-2 border-[#702D3D] pb-2"
+            : "text-[#49372F] pb-2"
+        }
       >
-        حسب النوع
-      </button>
-
+        حسب نوع الحرفة
+      </NavLink>
     </div>
   );
 }
