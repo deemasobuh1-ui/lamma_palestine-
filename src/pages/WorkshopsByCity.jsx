@@ -40,7 +40,7 @@ function handleTypeChange(event) {
           <CityCard
             key={city.id}
             city={city}
-            isSelected={selectedCity.id === city.name}
+            isSelected={selectedCity === city.name}
             onSelect={handleCitySelect}
           />
         ))}
