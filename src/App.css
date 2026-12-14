@@ -1,0 +1,364 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #f5e9d9;
+  direction: rtl;
+  color: #632c35;
+  font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.7;
+}
+
+.wrap {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+header {
+  background-color: #f8eee2;
+  border-bottom: 1px solid #ead9c5;
+}
+
+.nav {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  text-decoration: none;
+  color: #632c35;
+  font-size: 26px;
+  font-weight: 900;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logo small {
+  font-size: 12px;
+  font-weight: 600;
+  color: #8a5a52;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #632c35;
+  font-weight: 700;
+  padding-bottom: 4px;
+}
+
+nav a.on,
+nav a:hover {
+  border-bottom: 2px solid #782d3d;
+  color: #782d3d;
+}
+
+/* Hero */
+.hero {
+  max-width: 1150px;
+  margin: 30px auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  min-height: 360px;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-text h1 {
+  font-size: 34px;
+  font-weight: 900;
+  color: #632c35;
+  margin-bottom: 14px;
+  line-height: 1.35;
+}
+
+.hero-text p {
+  font-size: 16px;
+  color: #78554b;
+  margin-bottom: 22px;
+}
+
+.hero-img {
+  flex: 1;
+  height: 340px;
+  border-radius: 24px;
+  background: url('/main.png') center / cover no-repeat;
+}
+
+.btn {
+  display: inline-block;
+  background-color: #782d3d;
+  color: #f5e9d9;
+  text-decoration: none;
+  padding: 11px 24px;
+  border-radius: 25px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn:hover {
+  background-color: #5c1f2c;
+  transform: translateY(-2px);
+}
+
+/* Sections */
+section {
+  padding: 40px 0;
+}
+
+section h2 {
+  font-size: 26px;
+  font-weight: 900;
+  color: #632c35;
+  margin-bottom: 6px;
+}
+
+.sub {
+  font-size: 14px;
+  color: #7d5a50;
+  margin-bottom: 24px;
+}
+
+/* Cities */
+.cities {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.city {
+  width: 155px;
+  background-color: #efe2d3;
+  border: none;
+  border-radius: 85px 85px 20px 20px;
+  padding: 12px 12px 18px;
+  color: #632c35;
+  font-weight: 700;
+  font-size: 15px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.city .img {
+  width: 130px;
+  height: 130px;
+  border-radius: 75px 75px 15px 15px;
+  background-size: cover;
+  background-position: center;
+  background-color: #c89f72;
+}
+
+.city .img.n1 { background-image: url('/nablus.png'); }
+.city .img.n2 { background-image: url('/tulkarm.jpg'); }
+.city .img.n3 { background-image: url('/ramallah.png'); }
+.city .img.n4 { background-image: url('/bethlehem.png'); }
+.city .img.n5 { background-image: url('/hebron.png'); }
+.city .img.n6 { background-image: url('/quds.jpg'); }
+
+.city:hover,
+.city.on {
+  background-color: #6b2d2f;
+  color: #ffffff;
+  transform: translateY(-4px);
+}
+
+/* Workshop Types */
+.types {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.type {
+  width: 150px;
+  background-color: #efe2d3;
+  border: none;
+  border-radius: 20px;
+  padding: 18px 12px;
+  color: #632c35;
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.type span {
+  font-size: 24px;
+}
+
+.type:hover,
+.type.on {
+  background-color: #6b2d2f;
+  color: #ffffff;
+  transform: translateY(-4px);
+}
+
+/* Workshops */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+}
+
+.ws {
+  background-color: #f8eee2;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #ead9c5;
+  display: flex;
+  flex-direction: column;
+}
+
+.ws .pic {
+  height: 170px;
+  background-color: #c89f72;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  padding: 12px;
+}
+
+.ws .pic.w1 { background-image: url('/تطريز.png'); }
+.ws .pic.w2 { background-image: url('/pottery.png'); }
+.ws .pic.w3 { background-image: url('/cook.png'); }
+.ws .pic.w4 { background-image: url('/candel-1.png'); }
+
+.ws .tag {
+  background-color: #f5e9d9;
+  color: #632c35;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.ws .body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.ws .body h3 {
+  font-size: 18px;
+  color: #632c35;
+}
+
+.ws .meta {
+  font-size: 13px;
+  color: #7d5a50;
+}
+
+.ws .body .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* Banner & Footer */
+.banner {
+  background-color: #efe2d3;
+  text-align: center;
+  padding: 36px 20px;
+  margin-top: 20px;
+}
+
+.banner p {
+  font-size: 22px;
+  font-weight: 900;
+  color: #632c35;
+}
+
+footer {
+  background-color: #632c35;
+  color: #d9c6aa;
+  padding: 36px 0 20px;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 24px;
+}
+
+footer .logo,
+footer nav a,
+footer ul a {
+  color: #d9c6aa;
+  border: none;
+}
+
+footer ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.copy {
+  text-align: center;
+  font-size: 13px;
+  color: #bfa68a;
+  border-top: 1px solid rgba(217, 198, 170, 0.2);
+  padding-top: 16px;
+}
+
+/* Tatreez */
+.tatreez {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 16px;
+  height: 100vh;
+  z-index: 9999;
+  pointer-events: none;
+  background-color: transparent;
+  background-image:
+    radial-gradient(#782d3d 2.2px, transparent 2.2px),
+    radial-gradient(#1e3518 2.2px, transparent 2.2px);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+  opacity: 0.55;
+  border-left: 1px solid rgba(85, 107, 79, 0.25);
+}
+
+header, main, footer {
+  padding-right: 20px;
+}
