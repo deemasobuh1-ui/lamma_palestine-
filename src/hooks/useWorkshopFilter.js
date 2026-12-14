@@ -16,7 +16,7 @@ const [workshops, setWorkshops] = useState([]);
   function handleReset() {
     setSelectedCity(initialCity);
     setSelectedType(initialType);
-  }
+  } 
   return {
     selectedCity,
     setSelectedCity,

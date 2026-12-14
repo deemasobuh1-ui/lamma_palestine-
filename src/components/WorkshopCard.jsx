@@ -2,9 +2,7 @@ function WorkshopCard({ workshop }) {
   return (
     <div className="bg-[#F3E6D5] rounded-xl w-[260px] border border-[#D9C6AA]" dir="rtl">
 
-      <img
-        src={workshop.image}
-        alt={workshop.name}
+      <img src={workshop.image} alt={workshop.name}
         className="w-full h-48 object-cover rounded-t-xl"
       />
 

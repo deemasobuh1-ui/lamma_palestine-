@@ -1,13 +1,7 @@
 import cities from "../data/cities.js";
 import categories from "../data/categories.js";
 
-function FilterBar({
-  selectedCity,
-  selectedType,
-  onCityChange,
-  onTypeChange,
-  onReset
-}) {
+function FilterBar({ selectedCity,selectedType,onCityChange, onTypeChange, onReset}) {
   return (
     <div className="rounded-lg border border-[#D9C6AA] p-5 m-5" dir="rtl">
 

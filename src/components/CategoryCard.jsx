@@ -3,9 +3,7 @@ function CategoryCard({ category, isSelected, onSelect }) {
     <button
       onClick={() => onSelect(category)}
       className={`rounded-lg p-3 w-[160px] shadow-md border-2 ${
-        isSelected
-          ? "border-[#702D3D] bg-[#D9C6AA]"
-          : "border-transparent bg-white"
+        isSelected ? "border-[#702D3D] bg-[#D9C6AA]" : "border-transparent bg-white"
       }`}
     >
 

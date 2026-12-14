@@ -4,7 +4,6 @@ function WorkshopNavigation() {
     <div className="flex flex-wrap justify-center gap-6 p-5">
 
 
-
       <NavLink
         to="/workshops"
         end
@@ -15,7 +14,7 @@ function WorkshopNavigation() {
         }
       >
         جميع الورشات
-      </NavLink>
+      </NavLink> 
       <NavLink
         to="/workshops/city"
         className={({ isActive }) =>
