@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { updateUser } from '../services/mockApi'
@@ -26,12 +27,12 @@ function Profile() {
   }
 
   return (
-    <div dir="rtl" className="min-h-screen bg-[#F6F0E7] flex items-center justify-center p-5">
+    <div dir="rtl" className="min-h-screen bg-[#F6F0E7] flex items-center justify-center p-3 sm:p-5">
 
-      <div className="bg-[#FFFCF7] w-full max-w-lg p-8 rounded-3xl shadow-lg border border-[#D9C6AA]">
+      <div className="bg-[#FFFCF7] w-full max-w-lg p-5 sm:p-8 rounded-3xl shadow-lg border border-[#D9C6AA]">
 
-        <div className="text-center mb-8">
-          <h1 className="text-5xl font-bold text-[#702D3D] mb-2">
+        <div className="text-center mb-6 sm:mb-8">
+          <h1 className="text-4xl sm:text-5xl font-bold text-[#702D3D] mb-2">
             لمّة
           </h1>
           <p className="text-[#78805B] text-sm">
@@ -39,17 +40,17 @@ function Profile() {
           </p>
         </div>
 
-        <div className="text-center mb-8">
+        <div className="text-center mb-6 sm:mb-8">
 
-          <div className="w-24 h-24 mx-auto rounded-full bg-[#D9C6AA] flex items-center justify-center border-4 border-[#B66B70] mb-4">
-            <span className="text-4xl text-[#702D3D]">👤</span>
+          <div className="w-20 h-20 sm:w-24 sm:h-24 mx-auto rounded-full bg-[#D9C6AA] flex items-center justify-center border-4 border-[#B66B70] mb-4">
+            <span className="text-3xl sm:text-4xl text-[#702D3D]">👤</span>
           </div>
 
-          <h2 className="text-2xl font-bold text-[#702D3D]">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#702D3D]">
             الملف الشخصي
           </h2>
 
-          <p className="text-[#78805B] mt-2">
+          <p className="text-[#78805B] mt-2 text-sm sm:text-base">
             أهلاً بكِ في مساحتك الخاصة
           </p>
 
@@ -93,7 +94,7 @@ function Profile() {
         </form>
 
         {message && (
-          <p className="text-center text-[#B66B70] mt-4">
+          <p className="text-center text-[#B66B70] mt-4 text-sm sm:text-base">
             {message}
           </p>
         )}
