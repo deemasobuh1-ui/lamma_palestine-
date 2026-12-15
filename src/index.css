@@ -1,2 +1,70 @@
 
 @import "tailwindcss";
+.nav-link {
+  color: #49372F;
+  padding-bottom: 4px;
+  cursor: pointer;
+}
+
+.nav-link.active {
+  color: #702D3D;
+  font-weight: bold;
+  border-bottom: 2px solid #702D3D;
+}
+
+.page-banner {
+  background-color: #EFE5D8;
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 32px;
+}
+
+.main-btn {
+  background-color: #702D3D;
+  color: white;
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.main-btn:hover {
+  background-color: #B66B70;
+}
+
+.tab {
+  background-color: white;
+  border: 1px solid #D9C6AA;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tab.active {
+  background-color: #702D3D;
+  color: white;
+}
+
+.status {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: #D9C6AA;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.status.confirmed {
+  background-color: #78805B;
+  color: white;
+}
+
+.outline-btn {
+  border: 1px solid #702D3D;
+  color: #702D3D;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}

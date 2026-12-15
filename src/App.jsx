@@ -1,10 +1,15 @@
 
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import ForgotPassword from './pages/ForgotPassword'
 import Profile from './pages/Profile'
 import Header from './components/Header'
+import NavBar from './components/NavBar.jsx'
+import Footer from './components/Footer.jsx'
+import FavoritesPage from './pages/FavoritesPage.jsx'
+import BookingPage from './pages/BookingPage.jsx'
+import FaqPage from './pages/FaqPage.jsx'
 
 function HomePage() {
   return (
@@ -23,6 +28,9 @@ function HomePage() {
             <a href="#">الرئيسية</a>
             <a href="#cities">المدن</a>
             <a href="#workshops">الورشات</a>
+            <Link to="/favorites">المفضلة</Link>
+            <Link to="/bookings">حجوزاتي</Link>
+            <Link to="/faq">الأسئلة الشائعة</Link>
             <a href="#about">عن لمّة</a>
             <a href="#contact">تواصل معنا</a>
           </nav>
@@ -234,6 +242,42 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route
+          path="/favorites"
+          element={
+            <>
+              <NavBar />
+              <main className="min-h-screen px-10 py-10 bg-[#F6F0E7] text-[#49372F]">
+                <FavoritesPage />
+              </main>
+              <Footer year={2026} />
+            </>
+          }
+        />
+        <Route
+          path="/bookings"
+          element={
+            <>
+              <NavBar />
+              <main className="min-h-screen px-10 py-10 bg-[#F6F0E7] text-[#49372F]">
+                <BookingPage />
+              </main>
+              <Footer year={2026} />
+            </>
+          }
+        />
+        <Route
+          path="/faq"
+          element={
+            <>
+              <NavBar />
+              <main className="min-h-screen px-10 py-10 bg-[#F6F0E7] text-[#49372F]">
+                <FaqPage />
+              </main>
+              <Footer year={2026} />
+            </>
+          }
+        />
         <Route
           path="/profile"
           element={
