@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import useAuth from '../hooks/useAuth'
+import logo from '../assets/logo.png'
 
 function Header() {
   const [showMenu, setShowMenu] = useState(false)
@@ -19,9 +20,18 @@ function Header() {
       dir="rtl"
       className="bg-[#FFFCF7] border-b border-[#D9C6AA] px-6 py-4 flex justify-between items-center"
     >
-      <h1 className="text-3xl font-bold text-[#702D3D]">
-        لمّة ♡
-      </h1>
+      <div className="flex items-center gap-3">
+        <img src={logo} alt="لمّة - تجارب تجمعنا" className="w-14 h-14 object-contain" />
+        <h1 className="text-3xl font-bold text-[#702D3D]">
+          لمّة ♡
+        </h1>
+      </div>
+
+      <nav className="flex items-center gap-5">
+        <Link to="/" className="text-[#702D3D]">الرئيسية</Link>
+        <a href="#" className="text-[#702D3D]">عنّا</a>
+        <a href="#" className="text-[#702D3D]">تواصل معنا</a>
+      </nav>
 
       <div className="relative">
         <button
@@ -35,7 +45,7 @@ function Header() {
         </button>
 
         {showMenu && (
-           <div className="absolute left-0 mt-3 w-80 max-w-[calc(100vw-2rem)] bg-[#702D3D] text-[#FFFCF7] rounded-2xl shadow-xl p-5 z-50"> 
+          <div className="absolute left-0 mt-3 w-80 max-w-[calc(100vw-2rem)] bg-[#702D3D] text-[#FFFCF7] rounded-2xl shadow-xl p-5 z-50">
             <div className="flex items-center gap-4 mb-5">
               <div className="w-16 h-16 rounded-full bg-[#F1DCC5] flex items-center justify-center text-3xl">
                 👤
@@ -45,7 +55,6 @@ function Header() {
                 <p className="font-bold text-lg">
                   {user ? user.name : ''}
                 </p>
-
                 <p className="text-sm text-[#F1DCC5] break-all">
                   {user ? user.email : ''}
                 </p>
@@ -59,30 +68,17 @@ function Header() {
               onClick={() => setShowMenu(false)}
               className="flex items-center gap-4 p-3 rounded-xl hover:bg-[#8A4A58] transition"
             >
-              <span className="text-xl">👤</span>
+              <span>👤</span>
               <span>ملفي الشخصي</span>
             </Link>
-
-            <div className="flex items-center gap-4 p-3 rounded-xl">
-              <span className="text-xl">⚙️</span>
-              <span>الإعدادات</span>
-            </div>
-
-            <div className="flex items-center gap-4 p-3 rounded-xl">
-              <span className="text-xl">❔</span>
-              <span>المساعدة والدعم</span>
-            </div>
-
-            <hr className="border-[#B66B70] my-3" />
 
             <button
               onClick={handleLogout}
               className="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-[#8A4A58] transition text-right"
             >
-              <span className="text-xl">↪</span>
+              <span>↪</span>
               <span>تسجيل الخروج</span>
             </button>
-
           </div>
         )}
       </div>

@@ -1,8 +1,11 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 node_modules
 dist
 .env
 =======
+=======
+>>>>>>> team/shahd-workshops
 # Logs
 logs
 *.log
@@ -27,4 +30,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+<<<<<<< HEAD
 >>>>>>> origin/my-work
+=======
+>>>>>>> team/shahd-workshops

@@ -1,15 +1,24 @@
 
+import { useState } from 'react'
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import ForgotPassword from './pages/ForgotPassword'
 import Profile from './pages/Profile'
+
 import Header from './components/Header'
 import NavBar from './components/NavBar.jsx'
 import Footer from './components/Footer.jsx'
+
 import FavoritesPage from './pages/FavoritesPage.jsx'
 import BookingPage from './pages/BookingPage.jsx'
 import FaqPage from './pages/FaqPage.jsx'
+
+import WorkShopDetails from './pages/WorkShopDetails'
+import RegisterPage from './pages/RegisterPage'
+import ConfirmationPage from './pages/ConfirmationPage'
+import { workshops } from './WorkShops'
 
 function HomePage() {
   return (
@@ -234,6 +243,49 @@ function HomePage() {
   )
 }
 
+function WorkshopFlow() {
+  const [selectedIndex, setSelectedIndex] = useState(0)
+  const workShop = workshops[selectedIndex] ?? workshops[0]
+
+  const [page, setPage] = useState('details')
+  const [booking, setBooking] = useState(null)
+
+  function handleRegister(formData) {
+    setBooking(formData)
+    setPage('confirmation')
+  }
+
+  return (
+    <div dir="rtl">
+      <Header />
+
+      {page === 'details' && (
+        <WorkShopDetails
+          workShop={workShop}
+          onRegister={() => setPage('register')}
+        />
+      )}
+
+      {page === 'register' && (
+        <RegisterPage
+          workShop={workShop}
+          onSubmit={handleRegister}
+          onBack={() => setPage('details')}
+        />
+      )}
+
+      {page === 'confirmation' && (
+        <ConfirmationPage
+          workShop={workShop}
+          booking={booking}
+        />
+      )}
+
+      <Footer />
+    </div>
+  )
+}
+
 function App() {
   return (
     <BrowserRouter>
@@ -242,6 +294,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
+
         <Route
           path="/favorites"
           element={
@@ -254,6 +307,7 @@ function App() {
             </>
           }
         />
+
         <Route
           path="/bookings"
           element={
@@ -266,6 +320,7 @@ function App() {
             </>
           }
         />
+
         <Route
           path="/faq"
           element={
@@ -278,6 +333,7 @@ function App() {
             </>
           }
         />
+
         <Route
           path="/profile"
           element={
@@ -287,6 +343,8 @@ function App() {
             </>
           }
         />
+
+        <Route path="/workshops" element={<WorkshopFlow />} />
       </Routes>
     </BrowserRouter>
   )
