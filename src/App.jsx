@@ -1,12 +1,17 @@
 
-function App() {
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Login from './pages/Login'
+import Signup from './pages/Signup'
+import ForgotPassword from './pages/ForgotPassword'
+import Profile from './pages/Profile'
+import Header from './components/Header'
+
+function HomePage() {
   return (
     <div dir="rtl" className="min-h-screen bg-[#f5e9d9] text-[#632c35]">
 
-      {/* Header */}
       <header className="bg-[#f8eee2] border-b border-[#ead9c5]">
         <div className="max-w-6xl mx-auto px-5 py-4 flex justify-between items-center">
-
           <a href="#" className="text-2xl font-black">
             لمّة
             <span className="block text-xs font-semibold text-[#8a5a52]">
@@ -21,15 +26,11 @@ function App() {
             <a href="#about">عن لمّة</a>
             <a href="#contact">تواصل معنا</a>
           </nav>
-
         </div>
       </header>
 
-      {/* Hero Section */}
       <main className="max-w-6xl mx-auto px-5 py-12">
-
         <section className="grid md:grid-cols-2 gap-10 items-center">
-
           <div>
             <p className="text-[#a66b55] font-bold mb-3">
               اكتشفوا فلسطين بطريقة مختلفة
@@ -62,14 +63,10 @@ function App() {
               className="w-full h-80 md:h-96 object-cover rounded-3xl shadow-lg"
             />
           </div>
-
         </section>
-
       </main>
 
-      {/* Cities Section */}
       <section id="cities" className="max-w-6xl mx-auto px-5 py-12">
-
         <div className="text-center mb-10">
           <p className="text-[#a66b55] font-bold mb-2">
             من شمال فلسطين لجنوبها
@@ -85,7 +82,6 @@ function App() {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-
           <div className="bg-white rounded-2xl overflow-hidden shadow-md">
             <img src="/nablus.png" alt="نابلس" className="w-full h-48 object-cover" />
             <h3 className="text-xl font-bold text-center py-4">نابلس</h3>
@@ -115,13 +111,10 @@ function App() {
             <img src="/quds.jpg" alt="القدس" className="w-full h-48 object-cover" />
             <h3 className="text-xl font-bold text-center py-4">القدس</h3>
           </div>
-
         </div>
       </section>
 
-      {/* Workshop Types */}
       <section id="workshops" className="max-w-6xl mx-auto px-5 py-16">
-
         <div className="text-center mb-10">
           <p className="text-[#a66b55] font-bold mb-2">
             تعلموا وجربوا أشياء جديدة
@@ -137,7 +130,6 @@ function App() {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-
           <div className="bg-[#fffaf4] rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition">
             <img src="/تطريز.png" alt="التطريز" className="w-full h-44 object-cover" />
             <h3 className="text-lg font-bold text-center py-4">التطريز</h3>
@@ -157,15 +149,11 @@ function App() {
             <img src="/candel-1.png" alt="صناعة الشموع" className="w-full h-44 object-cover" />
             <h3 className="text-lg font-bold text-center py-4">صناعة الشموع</h3>
           </div>
-
         </div>
       </section>
 
-      {/* About Us Section */}
       <section id="about" className="bg-[#f8eee2] py-16 mt-10">
-
         <div className="max-w-5xl mx-auto px-5 text-center">
-
           <p className="text-[#a66b55] font-bold mb-3">
             قصتنا وهويتنا
           </p>
@@ -182,7 +170,6 @@ function App() {
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
-
             <div className="bg-[#fffaf4] rounded-2xl p-6 shadow-sm">
               <h3 className="text-xl font-bold mb-3">الإبداع</h3>
               <p className="text-[#80534c] leading-7">
@@ -203,40 +190,61 @@ function App() {
                 الاحتفاء بالثقافة والحرف الفلسطينية.
               </p>
             </div>
-
           </div>
-
         </div>
-        <footer id="contact" className="bg-[#632c35] text-[#fffaf4] py-12 mt-16">
-  <div className="max-w-6xl mx-auto px-6 text-center">
-    <h2 className="text-3xl font-black mb-4">تواصلوا معنا</h2>
-
-<p className="text-lg mb-4">
-  عندكم استفسار أو اقتراح؟ تواصلوا معنا!
-</p>
-
-<a
-  href="mailto:Lamma.ps@gmail.com"
-  className="inline-block bg-[#f5e9d9] text-[#632c35] px-6 py-3 rounded-full font-bold hover:bg-white transition"
->
-  <span>راسلونا عبر البريد الإلكتروني</span>
-</a>
-
-<p className="mt-3 text-sm text-[#f5d9c5]">
-  Lamma.ps@gmail.com
-</p>
-    <p className="text-sm text-[#f5d9c5]">
-      لمّة | تجارب بتجمعنا
-    </p>
-
-    <div className="border-t border-[#ffffff33] mt-8 pt-5 text-sm">
-      © 2026 لمّة - جميع الحقوق محفوظة
-    </div>
-  </div>
-</footer>
       </section>
 
+      <footer id="contact" className="bg-[#632c35] text-[#fffaf4] py-12 mt-16">
+        <div className="max-w-6xl mx-auto px-6 text-center">
+          <h2 className="text-3xl font-black mb-4">تواصلوا معنا</h2>
+
+          <p className="text-lg mb-4">
+            عندكم استفسار أو اقتراح؟ تواصلوا معنا!
+          </p>
+
+          <a
+            href="mailto:Lamma.ps@gmail.com"
+            className="inline-block bg-[#f5e9d9] text-[#632c35] px-6 py-3 rounded-full font-bold hover:bg-white transition"
+          >
+            راسلونا عبر البريد الإلكتروني
+          </a>
+
+          <p className="mt-3 text-sm text-[#f5d9c5]">
+            Lamma.ps@gmail.com
+          </p>
+
+          <p className="text-sm text-[#f5d9c5]">
+            لمّة | تجارب بتجمعنا
+          </p>
+
+          <div className="border-t border-[#ffffff33] mt-8 pt-5 text-sm">
+            © 2026 لمّة - جميع الحقوق محفوظة
+          </div>
+        </div>
+      </footer>
     </div>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route
+          path="/profile"
+          element={
+            <>
+              <Header />
+              <Profile />
+            </>
+          }
+        />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
