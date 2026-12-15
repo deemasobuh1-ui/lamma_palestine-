@@ -1,30 +1,65 @@
-import Header from "./components/Header.jsx";
-import Footer from "./components/Footer.jsx";
-import WorkShopDetails from "./pages/WorkShopDetails.jsx";
-import RegisterPage from "./pages/RegisterPage.jsx";
-import ConfirmationPage from "./pages/ConfirmationPage.jsx";
-import { workshops } from "./WorkShops";
 import { useState } from "react";
+import { BrowserRouter, Routes, Route, Navigate, useParams, useNavigate } from "react-router-dom";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import WorkShopDetails from "./pages/WorkShopDetails";
+import RegisterPage from "./pages/RegisterPage";
+import ConfirmationPage from "./pages/ConfirmationPage";
+import { workshops } from "./WorkShops";
 
-function App() {
-    const [selectedIndex, setSelectedIndex] = useState(0);
-    const workShop = workshops[selectedIndex] ?? workshops[0];
-    const [page , setPage] = useState("details");
-    const [booking , setBooking] = useState(null);
-
-    function handleRegister(formData) {
-        setBooking(formData);
-        setPage("confirmation");
-    }
-
-    return (
-        <div dir="rtl">
-            <Header />
-           {page === "details" && <WorkShopDetails workShop={workShop} onRegister={() => setPage("register")} />}
-           {page === "register" && <RegisterPage workShop={workShop} onSubmit={handleRegister} onBack={() => setPage("details")} />}
-           {page === "confirmation" && <ConfirmationPage workShop={workShop} booking={booking} />}
-            <Footer />
-        </div>
-    );
+function WorkshopRoute() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const workShop = workshops.find((w) => w.id === Number(id));
+  if (!workShop) return <p className="text-center my-10">الورشة غير موجودة</p>;
+  return (
+    <WorkShopDetails
+      workShop={workShop}
+      onRegister={() => navigate(`/register/${workShop.id}`)}
+    />
+  );
 }
-export default App; 
+
+function RegisterRoute({ onBook }) {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const workShop = workshops.find((w) => w.id === Number(id));
+  if (!workShop) return <p className="text-center my-10">الورشة غير موجودة</p>;
+
+  return (
+    <RegisterPage
+      workShop={workShop}
+      onSubmit={(form) => {
+        onBook(form);
+        navigate("/confirmation");
+      }}
+      onBack={() => navigate(`/workshops/${workShop.id}`)}
+    />
+  );
+}
+
+export default function App() {
+  const [booking, setBooking] = useState(null);
+
+  return (
+    <BrowserRouter>
+      <Header />
+      <Routes>
+        <Route path="/" element={<Navigate to="/workshops/1" replace />} />
+        <Route path="/workshops/:id" element={<WorkshopRoute />} />
+        <Route path="/register/:id" element={<RegisterRoute onBook={setBooking} />} />
+        <Route
+          path="/confirmation"
+          element={
+            <ConfirmationPage
+              workShop={workshops[0]}
+              booking={booking}
+              onBack={() => (window.location.href = "/workshops/1")}
+            />
+          }
+        />
+      </Routes>
+      <Footer />
+    </BrowserRouter>
+  );
+}
