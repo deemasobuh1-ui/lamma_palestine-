@@ -4,13 +4,13 @@ import WorkshopNavigation from "./components/WorkshopNavigation.jsx";
 import AllWorkshops from "./pages/AllWorkshops.jsx";
 import WorkshopsByCity from "./pages/WorkshopsByCity.jsx";
 import WorkshopsByType from "./pages/WorkshopsByType.jsx";
-
+import BookingApp from "./BookingApp.jsx";
 function App() {
   return (
     <div dir="rtl">
       <Routes>
         <Route path="/" element={<Home />} />
-
+<Route path="/booking/*" element={<BookingApp />} />
         <Route path="/workshops/*" element={
           <>
             <WorkshopNavigation />
