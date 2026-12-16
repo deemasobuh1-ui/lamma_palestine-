@@ -83,10 +83,7 @@ function handleTypeChange(event) {
         عدد الورشات: {filteredWorkshops.length}
       </p>
 
-      {filteredWorkshops.length === 0 ? (
-        <EmptyResults />
-      ) : (
-        <WorkshopGrid workshops={filteredWorkshops} />
+      {filteredWorkshops.length === 0 ? ( <EmptyResults />) : (<WorkshopGrid workshops={filteredWorkshops} />
       )}
 
     </div>

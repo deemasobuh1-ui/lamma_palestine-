@@ -25,7 +25,7 @@ function App() {
         </div>
       </header>
 
-      {/* Hero Section */}
+     
       <main className="max-w-6xl mx-auto px-5 py-12">
 
         <section className="grid md:grid-cols-2 gap-10 items-center">
@@ -67,7 +67,6 @@ function App() {
 
       </main>
 
-      {/* Cities Section */}
       <section id="cities" className="max-w-6xl mx-auto px-5 py-12">
 
         <div className="text-center mb-10">
@@ -119,7 +118,6 @@ function App() {
         </div>
       </section>
 
-      {/* Workshop Types */}
       <section id="workshops" className="max-w-6xl mx-auto px-5 py-16">
 
         <div className="text-center mb-10">
@@ -161,7 +159,6 @@ function App() {
         </div>
       </section>
 
-      {/* About Us Section */}
       <section id="about" className="bg-[#f8eee2] py-16 mt-10">
 
         <div className="max-w-5xl mx-auto px-5 text-center">
