@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 
 function WorkshopCard({ workshop, onViewDetails }) {
   const [isFavorite, setIsFavorite] = useState(true);
@@ -13,29 +13,29 @@ function WorkshopCard({ workshop, onViewDetails }) {
         <button
           className="absolute top-3 left-3 bg-white w-8 h-8 rounded-full text-[#702D3D] text-lg"
           onClick={() => setIsFavorite(!isFavorite)}>
-          {isFavorite ? "ÔÖÑ´©Å" : "ÔÖí"}
+          {isFavorite ? "♥️" : "♡"}
         </button>
       </div>
 
       <div className="p-5">
         <div className="flex justify-between items-center">
           <h3 className="font-bold text-lg">{workshop.title}</h3>
-          <span className="text-sm">Ôÿà {workshop.rating}</span>
+          <span className="text-sm">★ {workshop.rating}</span>
         </div>
 
-        <p className="text-sm mt-2">Ïº┘ä┘à┘âÏº┘å: {workshop.city}</p>
-        <p className="text-sm">Ïº┘ä┘à┘êÏ╣Ï»: {workshop.date}</p>
-        <p className="text-sm">Ïº┘ä┘àÏ»Ï®: {workshop.hours} Ï│ÏºÏ╣ÏºÏ¬</p>
+        <p className="text-sm mt-2">المكان: {workshop.city}</p>
+        <p className="text-sm">الموعد: {workshop.date}</p>
+        <p className="text-sm">المدة: {workshop.hours} ساعات</p>
 
         <div className="flex justify-between items-center border-t border-[#D9C6AA] mt-4 pt-3">
-          <span className="text-sm">Ïº┘ä┘à┘éÏºÏ╣Ï» Ïº┘ä┘àÏ¬Ï¿┘é┘èÏ®: {workshop.seats}</span>
-          <span className="font-bold text-[#702D3D]">{workshop.price} Ôé¬</span>
+          <span className="text-sm">المقاعد المتبقية: {workshop.seats}</span>
+          <span className="font-bold text-[#702D3D]">{workshop.price} ₪</span>
         </div>
 
         <button
           className="main-btn w-full mt-4"
           onClick={() => onViewDetails(workshop)}>
-          Ï╣Ï▒ÏÂ Ïº┘äÏ¬┘üÏºÏÁ┘è┘ä
+          عرض التفاصيل
         </button>
       </div>
     </div>
