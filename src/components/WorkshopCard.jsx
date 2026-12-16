@@ -1,4 +1,6 @@
+import { useNavigate } from "react-router-dom";
 function WorkshopCard({ workshop }) {
+    const navigate = useNavigate();
   return (
     <div className="bg-[#F3E6D5] rounded-xl w-[260px] border border-[#D9C6AA]" dir="rtl">
 
@@ -27,9 +29,15 @@ function WorkshopCard({ workshop }) {
         <p className="mt-2 text-sm">
           🕒 {workshop.duration}
         </p>
-
-        <button className="bg-[#702D3D] text-white rounded-full w-full p-2 mt-4">
-          عرض التفاصيل ←
+        <button
+          className="bg-[#702D3D] text-white rounded-full w-full p-2 mt-4"
+         onClick={() =>
+          navigate("/workshop-details", {
+           state: { workshop }
+         })
+         }
+         >
+           عرض التفاصيل ←
         </button>
 
       </div>
