@@ -1,7 +1,31 @@
 import { useState } from "react";
 
-function WorkshopCard({ workshop, onViewDetails }) {
-  const [isFavorite, setIsFavorite] = useState(true);
+function WorkshopCard({ workshop, onViewDetails, onFavoriteChange }) {
+  let [isFavorite, setIsFavorite] = useState(workshop.isFavorite);
+  let [isUpdatingFavorite, setIsUpdatingFavorite] = useState(false);
+
+  async function handleFavoriteToggle() {
+    if (isUpdatingFavorite) return;
+
+    setIsUpdatingFavorite(true);
+    try {
+      let response = await fetch(`https://6b0e67039c7de9cee4062b80.mockapi.io/workshops/${workshop.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ isFavorite: !isFavorite }),
+      });
+
+      if (!response.ok) return;
+
+      let updatedWorkshop = await response.json();
+      setIsFavorite(updatedWorkshop.isFavorite);
+      onFavoriteChange?.(updatedWorkshop);
+    } catch {
+      return;
+    } finally {
+      setIsUpdatingFavorite(false);
+    }
+  }
 
   return (
     <div className="bg-white rounded-2xl overflow-hidden shadow">
@@ -12,7 +36,7 @@ function WorkshopCard({ workshop, onViewDetails }) {
         </span>
         <button
           className="absolute top-3 left-3 bg-white w-8 h-8 rounded-full text-[#702D3D] text-lg"
-          onClick={() => setIsFavorite(!isFavorite)}>
+          onClick={handleFavoriteToggle} disabled={isUpdatingFavorite}>
           {isFavorite ? "♥️" : "♡"}
         </button>
       </div>

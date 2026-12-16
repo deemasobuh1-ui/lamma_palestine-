@@ -21,7 +21,7 @@ function BookingCard({ booking, onViewDetails, onEdit, onCancel }) {
         </div>
 
         <div className="border-t border-[#D9C6AA] mt-4 pt-3 grid grid-cols-2 gap-2 text-sm">
-          <p>المكان: {booking.place}</p>
+          <p>المكان: {booking.city}</p>
           <p>التاريخ: {booking.date}</p>
           <p>الوقت: {booking.time}</p>
           <p>عدد المشاركين: {booking.people}</p>
@@ -36,7 +36,7 @@ function BookingCard({ booking, onViewDetails, onEdit, onCancel }) {
           <button className="main-btn flex-1" onClick={() => onViewDetails(booking)}>
             عرض التفاصيل
           </button>
-          {booking.type === "upcoming" && (
+          {booking.bookingType === "upcoming" && (
             <>
               <button className="outline-btn" onClick={() => onEdit(booking)}>تعديل موعد الحجز</button>
               <button className="outline-btn" onClick={() => onCancel(booking)}>إلغاء الحجز</button>

@@ -1,31 +1,12 @@
-import { Link } from "react-router-dom";
+import NavBar from "../components/NavBar.jsx";
+import Footer from "../components/Footer.jsx";
 function App() {
   return (
     <div dir="rtl" className="min-h-screen bg-[#f5e9d9] text-[#632c35]">
 
       
-      <header className="bg-[#f8eee2] border-b border-[#ead9c5]">
-        <div className="max-w-6xl mx-auto px-5 py-4 flex justify-between items-center">
+      <NavBar />
 
-          <a href="#" className="text-2xl font-black">
-            لمّة
-            <span className="block text-xs font-semibold text-[#8a5a52]">
-              تجارب بتجمعنا
-            </span>
-          </a>
-
-          <nav className="flex gap-7 font-bold">
-            <a href="#">الرئيسية</a>
-            <Link to="/workshops/city">المدن</Link>
-            <Link to="/workshops">الورشات</Link>
-            <a href="#about">عن لمّة</a>
-            <a href="#contact">تواصل معنا</a>
-          </nav>
-
-        </div>
-      </header>
-
-     
       <main className="max-w-6xl mx-auto px-5 py-12">
 
         <section className="grid md:grid-cols-2 gap-10 items-center">
@@ -204,34 +185,9 @@ function App() {
           </div>
 
         </div>
-        <footer id="contact" className="bg-[#632c35] text-[#fffaf4] py-12 mt-16">
-  <div className="max-w-6xl mx-auto px-6 text-center">
-    <h2 className="text-3xl font-black mb-4">تواصلوا معنا</h2>
-
-<p className="text-lg mb-4">
-  عندكم استفسار أو اقتراح؟ تواصلوا معنا!
-</p>
-
-<a
-  href="mailto:Lamma.ps@gmail.com"
-  className="inline-block bg-[#f5e9d9] text-[#632c35] px-6 py-3 rounded-full font-bold hover:bg-white transition"
->
-  <span>راسلونا عبر البريد الإلكتروني</span>
-</a>
-
-<p className="mt-3 text-sm text-[#f5d9c5]">
-  Lamma.ps@gmail.com
-</p>
-    <p className="text-sm text-[#f5d9c5]">
-      لمّة | تجارب بتجمعنا
-    </p>
-
-    <div className="border-t border-[#ffffff33] mt-8 pt-5 text-sm">
-      © 2026 لمّة - جميع الحقوق محفوظة
-    </div>
-  </div>
-</footer>
       </section>
+
+      <Footer />
 
     </div>
   )

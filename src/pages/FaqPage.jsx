@@ -1,8 +1,11 @@
 import { useState } from "react";
 import FaqItem from "../components/FaqItem.jsx";
+import useFetch from "../hooks/useFetch.js";
 function FaqPage() {
-  const [searchText, setSearchText] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("الكل");
+  let [searchText, setSearchText] = useState("");
+  let [selectedCategory, setSelectedCategory] = useState("الكل");
+
+  let { data: faqs, loading, error } = useFetch("https://6b0e67039c7de9cee4062b80.mockapi.io/faqs");
 
   function handleSearch(event) {
     setSearchText(event.target.value);
@@ -40,46 +43,21 @@ function FaqPage() {
           onClick={() => setSelectedCategory("مقدمو الورش")}>مقدمو الورش</button>
       </div>
 
-      <FaqItem number={1} category="الحجوزات" startOpen={true}
-        question="كيف ممكن أحجز ورشة من خلال لمّة؟"
-        answer="اختار الورشة اللي بتناسبك، وافتح صفحة تفاصيلها، وحدد الموعد وعدد المشاركين، وبعدها أكمل خطوات الحجز لتأكيد مشاركتك."
-        searchText={searchText} selectedCategory={selectedCategory} />
-      <FaqItem number={2} category="الحجوزات"
-        question="هل لازم أعمل حساب عشان أحجز؟"
-        answer="آه، لازم يكون عندك حساب عشان نقدر نحفظ حجوزاتك ونتواصل معك بخصوصها."
-        searchText={searchText} selectedCategory={selectedCategory} />
-      <FaqItem number={3} category="الحجوزات"
-        question="كيف بعرف إذا تم تأكيد حجزي؟"
-        answer="بتلاقي حالة الحجز بصفحة حجوزاتي، ولما يتأكد بتصير الحالة مؤكد."
-        searchText={searchText} selectedCategory={selectedCategory} />
-      <FaqItem number={4} category="إلغاء الحجز"
-        question="هل بقدر ألغي أو أعدل حجزي؟"
-        answer="آه، من صفحة حجوزاتي بتقدر تعدل الموعد أو تلغي الحجز قبل موعد الورشة."
-        searchText={searchText} selectedCategory={selectedCategory} />
-      <FaqItem number={5} category="الدفع"
-        question="شو طرق الدفع المتاحة؟"
-        answer="بتقدر تدفع نقداً بالورشة أو عن طريق البطاقة البنكية."
-        searchText={searchText} selectedCategory={selectedCategory} />
-      <FaqItem number={6} category="الدفع"
-        question="هل الأسعار تشمل المواد والأدوات المستخدمة بالورشة؟"
-        answer="آه، سعر الورشة بيشمل كل المواد والأدوات اللي رح تحتاجها."
-        searchText={searchText} selectedCategory={selectedCategory} />
-      <FaqItem number={7} category="الورش"
-        question="كيف بعرف موقع الورشة؟"
-        answer="موقع الورشة مكتوب بصفحة تفاصيلها، وكمان بصفحة حجوزاتي بعد ما تحجز."
-        searchText={searchText} selectedCategory={selectedCategory} />
-      <FaqItem number={8} category="الحجوزات"
-        question="هل بقدر أحجز لأكثر من شخص؟"
-        answer="آه، وقت الحجز بتختار عدد المشاركين، حسب المقاعد المتبقية."
-        searchText={searchText} selectedCategory={selectedCategory} />
-      <FaqItem number={9} category="الورش"
-        question="كيف بقدر أضيف ورشة للمفضلة؟"
-        answer="اكبس على شكل القلب الموجود على صورة الورشة، وبتنضاف لصفحة المفضلة."
-        searchText={searchText} selectedCategory={selectedCategory} />
-      <FaqItem number={10} category="مقدمو الورش"
-        question="كيف بقدر أضيف ورشتي على لمّة؟"
-        answer="تواصل معنا من صفحة تواصل معنا، وفريقنا رح يساعدك تضيف ورشتك."
-        searchText={searchText} selectedCategory={selectedCategory} />
+      {loading && <p>جاري تحميل الأسئلة...</p>}
+      {error && <p>{error}</p>}
+
+      {!loading && !error && faqs.map((faq, index) => (
+        <FaqItem
+          key={faq.id}
+          number={index + 1}
+          category={faq.category}
+          question={faq.question}
+          answer={faq.answer}
+          startOpen={index === 0}
+          searchText={searchText}
+          selectedCategory={selectedCategory}
+        />
+      ))}
 
       <div className="page-banner flex justify-between items-center mt-8">
         <div>

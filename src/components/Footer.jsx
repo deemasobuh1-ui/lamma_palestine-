@@ -1,48 +1,20 @@
-
-import logoImg from "../assets/logo.png";
-
 function Footer({ year = 2026 }) {
   return (
-    <footer className="site-footer" dir="rtl">
-      <div className="footer-main">
-        <div className="footer-brand">
-          <img src={logoImg} alt="لمة" className="footer-logo" />
-        </div>
-
-        <nav className="footer-links">
-          <a href="/">الرئيسية</a>
-          <span>|</span>
-          <a href="/#about">عنا</a>
-          <span>|</span>
-          <a href="/#contact">تواصل معنا</a>
-        </nav>
-
-        <div className="footer-social">
-          <div className="footer-icons">
-            <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2">
-                <rect x="3" y="3" width="18" height="18" rx="5" />
-                <circle cx="12" cy="12" r="4" />
-                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-              </svg>
-            </a>
-
-            <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
-              </svg>
-            </a>
-
-            <a href="https://youtube.com" target="_blank" rel="noreferrer" aria-label="YouTube">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.92 4.78 12 4.78 12 4.78s-5.92 0-7.64.46A2.75 2.75 0 0 0 2.42 7.19 28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.72.46 7.64.46 7.64.46s5.92 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81zM10 15V9l5.2 3-5.2 3z" />
-              </svg>
-            </a>
-          </div>
-
-          <p className="footer-copy">
-            © {year} لمّة. جميع الحقوق محفوظة
-          </p>
+    <footer id="contact" className="bg-[#632c35] text-[#fffaf4] py-12 mt-16" dir="rtl">
+      <div className="max-w-6xl mx-auto px-6 text-center">
+        <h2 className="text-3xl font-black mb-4">{"\u062a\u0648\u0627\u0635\u0644\u0648\u0627 \u0645\u0639\u0646\u0627"}</h2>
+        <p className="text-lg mb-4">
+          {"\u0639\u0646\u062f\u0643\u0645 \u0627\u0633\u062a\u0641\u0633\u0627\u0631 \u0623\u0648 \u0627\u0642\u062a\u0631\u0627\u062d\u061f \u062a\u0648\u0627\u0635\u0644\u0648\u0627 \u0645\u0639\u0646\u0627!"}
+        </p>
+        <a href="mailto:Lamma.ps@gmail.com" className="inline-block bg-[#f5e9d9] text-[#632c35] px-6 py-3 rounded-full font-bold hover:bg-white transition">
+          {"\u0631\u0627\u0633\u0644\u0648\u0646\u0627 \u0639\u0628\u0631 \u0627\u0644\u0628\u0631\u064a\u062f \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a"}
+        </a>
+        <p className="mt-3 text-sm text-[#f5d9c5]">Lamma.ps@gmail.com</p>
+        <p className="text-sm text-[#f5d9c5]">
+          {"\u0644\u0645\u0651\u0629 | \u062a\u062c\u0627\u0631\u0628 \u0628\u062a\u062c\u0645\u0639\u0646\u0627"}
+        </p>
+        <div className="border-t border-[#ffffff33] mt-8 pt-5 text-sm">
+          © {year} {"\u0644\u0645\u0651\u0629 - \u062c\u0645\u064a\u0639 \u0627\u0644\u062d\u0642\u0648\u0642 \u0645\u062d\u0641\u0648\u0638\u0629"}
         </div>
       </div>
     </footer>
