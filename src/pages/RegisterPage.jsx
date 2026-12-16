@@ -1,85 +1,61 @@
-import { useState } from "react";
+import useRegisterForm from "../hooks/useRegisterForm";
+import { cardClass, titleClass, textClass, labelClass, inputClass, errorClass, btnClass, backBtnClass } from "../classes";
 
-function RegisterPage({workShop , onSubmit , onBack}) {
-    const [form , setForm] = useState({
-        fullName: "",
-        age: "",
-        phoneNumber: "",
-        city: "",
-    });
-    const [errors,setErrors] = useState({});
+function RegisterPage({ workShop, onSubmit, onBack }) {
+  const { form, errors, setErrors, handleChange, validate } = useRegisterForm({
+    fullName: "",
+    age: "",
+    phoneNumber: "",
+    city: "",
+  });
 
-    function userInformation(event) {
-        const { name , value } = event.target;
-        setForm({...form, [name]: value});
-    }
+  function submit(event) {
+    event.preventDefault();
+    const newErrors = validate();
+    setErrors(newErrors);
+    if (Object.keys(newErrors).length > 0) return;
+    onSubmit(form);
+  }
 
-    function validate() {
-        const newErrors = {};
+  if (!workShop) return <p className={textClass}>لم يتم اختيار ورشة</p>;
 
-        if(form.fullName.trim().length < 3) {
-            newErrors.fullName = "يرجى كتابة إسمك الثلاثي كاملا"
-        }
+  return (
+    <section className={cardClass}>
+      <h2 className={titleClass}>للمشاركة في لَمّتنا</h2>
+      <button type="button" className={backBtnClass} onClick={onBack}>رجوع</button>
+      <p className={textClass}>{workShop.title} - {workShop.city}</p>
 
-       if(form.age === "") {
-            newErrors.age = "يرجى كتابة عمرك"
-        }
+      <form onSubmit={submit}>
+        <div className="mb-[18px]">
+          <label className={labelClass} htmlFor="fullName">الأسم الثلاثي</label>
+          <input className={inputClass} id="fullName" name="fullName" type="text" value={form.fullName} onChange={handleChange} />
+          {errors.fullName && <p className={errorClass}>{errors.fullName}</p>}
+        </div>
 
-        if(form.phoneNumber.length !== 10) {
-            newErrors.phoneNumber = "يرجى كتابة رقم هاتفك"
-        }
+        <div className="mb-[18px]">
+          <label className={labelClass} htmlFor="age">العمر</label>
+          <input className={inputClass} id="age" name="age" type="number" value={form.age} onChange={handleChange} />
+          {errors.age && <p className={errorClass}>{errors.age}</p>}
+        </div>
 
-        if(form.city.trim() === "") {
-            newErrors.city = "يرجى كتابة بلدتك"
-        }
+        <div className="mb-[18px]">
+          <label className={labelClass} htmlFor="phoneNumber">رقم الهاتف</label>
+          <input className={inputClass} id="phoneNumber" name="phoneNumber" type="tel" maxLength={10} value={form.phoneNumber} onChange={handleChange} />
+          {errors.phoneNumber && <p className={errorClass}>{errors.phoneNumber}</p>}
+        </div>
 
-       return newErrors;
+        <div className="mb-[18px]">
+          <label className={labelClass} htmlFor="city">البلدة</label>
+          <input className={inputClass} id="city" name="city" type="text" value={form.city} onChange={handleChange} />
+          {errors.city && <p className={errorClass}>{errors.city}</p>}
+        </div>
 
-    }
-
-    function submit(event) {
-        event.preventDefault();
-        const newErrors = validate();
-        setErrors(newErrors);
-        if (Object.keys(newErrors).length > 0) return;
-        onSubmit(form);
-    }
-
-    return (
-        <section>
-            <h2>للمشاركة في لَمّتنا</h2>
-            <button type="button" className="back-button" onClick={onBack}>رجوع</button>
-            <p>{workShop.title} - {workShop.city}</p>
-            <form onSubmit={submit}>
-                <div>
-                <label htmlFor="fullName">الأسم الثلاثي </label>
-                <input id="fullName" name="fullName" type="text" value={form.fullName} onChange={userInformation} />
-                {errors.fullName && <p className="error-text">{errors.fullName}</p>}
-                </div>
-
-                <div>
-                <label htmlFor="age">العمر </label>
-                <input id="age" name="age" type="number" value={form.age} onChange={userInformation} />
-                {errors.age && <p className="error-text">{errors.age}</p>}
-                </div>
-
-                <div>
-                <label htmlFor="phoneNumber">رقم الهاتف </label>
-                <input id="phoneNumber" name="phoneNumber" type="tel" value={form.phoneNumber} onChange={userInformation} />
-                {errors.phoneNumber && <p className="error-text">{errors.phoneNumber}</p>}
-                </div>
-
-                <div>
-                <label htmlFor="city">البلدة </label>
-                <input id="city" name="city" type="text" value={form.city} onChange={userInformation} />
-                 {errors.city && <p className="error-text">{errors.city}</p>}
-                </div>
-
-                <div>
-                <button type="submit">تأكيد الإنضمام</button>
-                </div>
-            </form>
-        </section>
-    );
+        <div>
+          <button className={`${btnClass} w-full`} type="submit">تأكيد الإنضمام</button>
+        </div>
+      </form>
+    </section>
+  );
 }
+
 export default RegisterPage;
