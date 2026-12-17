@@ -21,6 +21,7 @@ function Login() {
 
       if (result.success) {
         setMessage('تم تسجيل الدخول بنجاح!')
+         navigate('/')
       } else {
         setMessage('البريد الإلكتروني أو كلمة المرور غير صحيحة')
       }
